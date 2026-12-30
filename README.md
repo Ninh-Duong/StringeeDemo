@@ -31,3 +31,7 @@ npx smee-client --url https://smee.io/<your-channel> --target http://localhost:5
 ## Demo only
 
 The API has no user login: anyone who can reach the server can request a call token. Run it on your own machine and do not expose it to the internet.
+
+## License
+
+[MIT](LICENSE). The Stringee SDK (`wwwroot/js/latest.sdk.bundle.min.js`) and the libraries in `wwwroot/lib` keep their own licenses.
