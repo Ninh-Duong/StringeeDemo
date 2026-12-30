@@ -104,8 +104,6 @@ public class StringeeController : ControllerBase
 
         var tokenTMP = await _commonService.GenerateToken(requestGenerateToken);
 
-        loginRequest.Password = null;
-
         using (var client = new HttpClient())
         {
             client.DefaultRequestHeaders.Add("X-STRINGEE-AUTH", tokenTMP);
@@ -121,7 +119,6 @@ public class StringeeController : ControllerBase
             }
 
             var responseContent = await response.Content.ReadAsStringAsync(); 
-            Console.WriteLine("Response Content: " + responseContent);
             //var token = JsonConvert.DeserializeObject<string>(responseContent);
             return null;
             //return Ok(new { Token = token });

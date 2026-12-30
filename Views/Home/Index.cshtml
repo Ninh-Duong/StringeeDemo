@@ -1,4 +1,5 @@
-﻿@{
+﻿@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
     ViewData["Title"] = "Stringee Call";
 }
 <link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
@@ -46,6 +47,7 @@
     let activeCall = null;
     let isClientConnected = false;
     let callId = "";
+    const stringeePhone = @Json.Serialize(Configuration["Stringee:Phone"] ?? "");
 </script>
 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>

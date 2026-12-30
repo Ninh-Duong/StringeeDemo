@@ -47,3 +47,8 @@ deploy/app
 tmp.sql
 .sonarqube/
 LocalFileFolder
+
+# Local secrets
+.env
+appsettings.*.local.json
+secrets.json

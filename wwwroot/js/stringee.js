@@ -6,9 +6,7 @@ const STRINGEE_SERVER_ADDRS = [
 ];
 var stringeeClient = new StringeeClient(STRINGEE_SERVER_ADDRS);
 
-const fromNumbers = [
-    { alias: 'Number-1', number: null }
-];
+const fromNumbers = stringeePhone ? [{ alias: 'Number-1', number: stringeePhone }] : [];
 
 document.addEventListener("DOMContentLoaded", function () {
     console.log('DOMContentLoaded')
@@ -66,7 +64,6 @@ async function getTokenAndConnect(userId, tokenActionType) {
         }
 
         currentToken = await response.text();
-        console.log("Token:", currentToken);
 
         stringeeClient.connect(currentToken);
         return currentToken
@@ -141,12 +138,9 @@ function makeCall(type) {
     //}); truyền video call của bản thân
 }
 
-async function login() {
+async function login(email, password) {
     try {
-        const body = {
-            email: null,
-            password: "",
-        }
+        const body = { email, password };
 
         const response = await fetch('/api/stringee/login', {
             method: 'POST',

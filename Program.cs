@@ -6,17 +6,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowAll", policy =>
-    {
-        policy
-        .AllowAnyOrigin()
-        .AllowAnyMethod()
-        .AllowAnyHeader();
-    });
-});
-
 builder.Services.AddControllersWithViews();
 builder.Services.AddSignalR();
 
@@ -24,7 +13,6 @@ builder.Services.AddScoped<ICommonService, CommonService>();
 builder.Services.AddScoped<ICallService, CallService>();
 
 var app = builder.Build();
-app.UseCors("AllowAll");
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

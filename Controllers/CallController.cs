@@ -24,10 +24,6 @@ namespace StringeeCallWeb.Controllers
         {
             string stringeeApiUrl = "https://api.stringee.com/v1/call/log";
 
-            //string callId = null;
-
-            //string accessToken = null;
-
             string paramsRequest = $"id={callId}"; 
 
             if (string.IsNullOrEmpty(callId))

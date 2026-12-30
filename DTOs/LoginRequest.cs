@@ -8,6 +8,6 @@ namespace StringeeCallWeb.DTOs
         public string Email { get; set; }
 
         [JsonProperty("password")]
-        public string Password { get; set; } = null;
+        public string Password { get; set; }
     }
 }
